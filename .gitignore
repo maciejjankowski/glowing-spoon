@@ -1,0 +1,12 @@
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+dist/
+*.db
+*.db-journal
+/results.csv
+/rows_to_investigate.csv
+*.tmp
+.DS_Store

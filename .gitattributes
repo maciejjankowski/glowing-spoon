@@ -1,0 +1,7 @@
+# The same line ends on every machine.
+* text=auto eol=lf
+
+# Git must never change a byte of these files. The exports contain a byte order mark and
+# no-break spaces on purpose, and results are compared byte by byte in the tests.
+# (The last matching line wins, so this one has to come second.)
+*.csv -text

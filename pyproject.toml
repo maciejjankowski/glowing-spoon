@@ -1,0 +1,37 @@
+[project]
+name = "loan-recon"
+version = "0.1.0"
+description = "Reconciles loan positions between a core loan system and the general ledger"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []  # ingest, run and ask need only the standard library
+
+[project.optional-dependencies]
+api = ["flask==3.1.2"]  # only for `recon serve`
+
+[project.scripts]
+recon = "recon.main:main"
+
+[dependency-groups]
+dev = ["pytest==9.2.0", "flask==3.1.2"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/recon"]
+
+[tool.pytest.ini_options]
+# The examples in the docstrings of src/ are the tests of the rules (doctest).
+# tests/ holds the few that need to break a file or interrupt a load.
+testpaths = ["src", "tests"]
+pythonpath = ["src"]  # tests run without installing the package
+addopts = "-q --doctest-modules"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]

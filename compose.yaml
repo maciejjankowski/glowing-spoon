@@ -1,0 +1,30 @@
+# docker compose run --rm tests      run the tests
+# docker compose up api              load, compare, then serve http://127.0.0.1:8000
+services:
+  tests:
+    build: .
+    entrypoint: ["pytest", "-p", "no:cacheprovider"]
+    profiles: ["tests"]
+
+  ingest:
+    build: .
+    command: ["ingest", "--core", "data/core_loans.csv", "--ledger", "data/ledger_loans.csv"]
+    volumes: ["results:/results"]
+
+  run:
+    build: .
+    command: ["run", "--output", "/results/results.csv"]
+    volumes: ["results:/results"]
+    depends_on:
+      ingest: {condition: service_completed_successfully}
+
+  api:
+    build: .
+    command: ["serve", "--host", "0.0.0.0"]
+    volumes: ["results:/results"]
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      run: {condition: service_completed_successfully}
+
+volumes:
+  results:
